@@ -6,27 +6,41 @@ if (!empty($_SESSION['user_id'])) {
     header('location: admin.php');
     exit;
 }
-//puxa a conexao com o banco de dados
-require_once __DIR__ . '/conexao.php';
-//guarda os erros de login
+//guarda os erros de login e a conexao
 $loginError = '';
+$pdo = null;
+try {
+    //puxa a conexao com o banco de dados
+    require_once __DIR__ . '/conexao.php';
+} catch (PDOException $erro) {
+    //anota o erro no servidor e mostra o detalhe temporariamente para ajudar no diagnostico
+    error_log('Erro ao conectar no login: ' . $erro->getMessage());
+    $loginError = 'Não foi possível conectar ao banco de dados. (' . $erro->getMessage() . ')';
+}
 //verifica se o formulario foi enviado
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && $pdo !== null) {
     //pega os dados do formulario (usando 'senha' igual ta no name do html)
     $email = trim($_POST['email'] ?? '');
     $password = trim($_POST['senha'] ?? '');
-    //verifica se o email e senha estao corretos
-    $stmt = $pdo->prepare('SELECT * FROM users WHERE email = ?');
-    $stmt->execute([$email]);
-    $user = $stmt->fetch();
-    if ($user && password_verify($password, $user['password'])) {
-        //se estiver correto, inicia a sessao e redireciona para a pagina inicial
-        $_SESSION['user_id'] = $user['id'];
-        header('location: admin.php');
-        exit;
-    } else {
-        //se nao estiver correto, mostra uma mensagem de erro
-        $loginError = 'E-mail ou senha incorretos.';
+    try {
+        //verifica se o email e senha estao corretos
+        $stmt = $pdo->prepare('SELECT * FROM users WHERE email = ?');
+        $stmt->execute([$email]);
+        $user = $stmt->fetch();
+        if ($user && password_verify($password, $user['password'])) {
+            //renova o id da sessao, salva o login e redireciona para o painel
+            session_regenerate_id(true);
+            $_SESSION['user_id'] = $user['id'];
+            header('location: admin.php');
+            exit;
+        } else {
+            //se nao estiver correto, mostra uma mensagem de erro
+            $loginError = 'E-mail ou senha incorretos.';
+        }
+    } catch (PDOException $erro) {
+        //anota o erro no servidor se falhar a consulta
+        error_log('Erro no login: ' . $erro->getMessage());
+        $loginError = 'Erro ao tentar entrar. Tente novamente mais tarde.';
     }
 }
 ?>

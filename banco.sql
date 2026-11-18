@@ -1,8 +1,4 @@
-CREATE DATABASE IF NOT EXISTS portfolio
-    CHARACTER SET utf8mb4
-    COLLATE utf8mb4_unicode_ci;
-
-USE portfolio;
+-- no infinityfree crie o banco pelo painel, abra ele no phpmyadmin e importe este arquivo
 
 CREATE TABLE IF NOT EXISTS projetos (
     id INT UNSIGNED NOT NULL AUTO_INCREMENT,

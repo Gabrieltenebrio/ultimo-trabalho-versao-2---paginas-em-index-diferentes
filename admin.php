@@ -8,15 +8,22 @@ if (empty($_SESSION['user_id'])) {
     exit;
 }
 
-// puxa a conexao com o banco de dados
-require_once __DIR__ . '/conexao.php';
-
-// guarda os avisos de sucesso ou de erro
+// guarda os avisos de sucesso ou de erro e a conexao
 $mensagemSucesso = '';
 $mensagemErro = '';
+$pdo = null;
+
+try {
+    // puxa a conexao com o banco de dados
+    require_once __DIR__ . '/conexao.php';
+} catch (PDOException $erro) {
+    // anota o erro no servidor sem mostrar dados do banco na tela
+    error_log('Erro ao conectar no admin: ' . $erro->getMessage());
+    $mensagemErro = 'Não foi possível conectar ao banco de dados.';
+}
 
 // confere se enviou o formulario para mudar a senha
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['acao']) && $_POST['acao'] === 'mudar_senha') {
+if ($pdo !== null && $_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['acao']) && $_POST['acao'] === 'mudar_senha') {
     // pega a nova senha digitada e tira espacos
     $novaSenha = trim($_POST['nova_senha'] ?? '');
 
@@ -42,7 +49,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['acao']) && $_POST['ac
 }
 
 // confere se enviou o formulario para cadastrar um novo projeto
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['acao']) && $_POST['acao'] === 'novo_projeto') {
+if ($pdo !== null && $_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['acao']) && $_POST['acao'] === 'novo_projeto') {
     // pega os dados digitados e tira espacos extras
     $nome = trim($_POST['nome'] ?? '');
     $descricao = trim($_POST['descricao'] ?? '');
@@ -75,26 +82,41 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['acao']) && $_POST['ac
 }
 
 // confere se clicou para apagar um projeto
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['acao']) && $_POST['acao'] === 'excluir_projeto') {
+if ($pdo !== null && $_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['acao']) && $_POST['acao'] === 'excluir_projeto') {
     $idProjeto = (int)($_POST['id'] ?? 0);
     if ($idProjeto > 0) {
-        // apaga o projeto escolhido com seguranca
-        $apaga = $pdo->prepare('DELETE FROM projetos WHERE id = :id');
-        $apaga->execute([':id' => $idProjeto]);
-        $mensagemSucesso = 'Projeto excluído com sucesso!';
+        try {
+            // apaga o projeto escolhido com seguranca
+            $apaga = $pdo->prepare('DELETE FROM projetos WHERE id = :id');
+            $apaga->execute([':id' => $idProjeto]);
+            $mensagemSucesso = 'Projeto excluído com sucesso!';
+        } catch (PDOException $erro) {
+            error_log('Erro ao excluir projeto: ' . $erro->getMessage());
+            $mensagemErro = 'Não foi possível excluir o projeto.';
+        }
     }
 }
 
 // busca todos os projetos cadastrados no banco
-$projetos = $pdo->query('SELECT id, nome, descricao, tecnologias, link FROM projetos ORDER BY id DESC')->fetchAll();
+$projetos = [];
+if ($pdo !== null) {
+    try {
+        $projetos = $pdo->query('SELECT id, nome, descricao, tecnologias, link FROM projetos ORDER BY id DESC')->fetchAll();
+    } catch (PDOException $erro) {
+        error_log('Erro ao carregar projetos no admin: ' . $erro->getMessage());
+        $mensagemErro = 'Não foi possível carregar os projetos.';
+    }
+}
 
 // busca todas as pessoas que se inscreveram para seguir o site
 $seguidores = [];
-try {
-    $seguidores = $pdo->query('SELECT id, email, criado_em FROM seguidores ORDER BY id DESC')->fetchAll();
-} catch (PDOException $e) {
-    // se a tabela de seguidores ainda nao existir deixa a lista vazia
-    $seguidores = [];
+if ($pdo !== null) {
+    try {
+        $seguidores = $pdo->query('SELECT id, email, criado_em FROM seguidores ORDER BY id DESC')->fetchAll();
+    } catch (PDOException $e) {
+        // se a tabela de seguidores ainda nao existir deixa a lista vazia
+        $seguidores = [];
+    }
 }
 ?>
 <!DOCTYPE html>

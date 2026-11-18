@@ -1,7 +1,4 @@
 <?php
-// puxa a conexao com o banco de dados
-require_once __DIR__ . '/conexao.php';
-
 // guarda a mensagem e se deu certo ou errado
 $mensagem = '';
 $sucesso = false;
@@ -16,6 +13,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $mensagem = 'Por favor, digite um e-mail válido.';
     } else {
         try {
+            // puxa a conexao com o banco de dados
+            require_once __DIR__ . '/conexao.php';
+
             // garante que a tabela existe antes de tentar salvar
             $pdo->exec(
                 'CREATE TABLE IF NOT EXISTS seguidores (
@@ -36,20 +36,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             // troca o marcador pelo email real e salva no banco
             $comando->execute([':email' => $email]);
 
-            // monta o assunto e o texto de agradecimento
-            $assunto = 'Obrigado por me seguir!';
-            $corpo = "Olá!\n\nMuito obrigado por se inscrever para acompanhar meu trabalho e meus projetos.\nEm breve você receberá novidades por aqui!\n\nUm abraço,\nGabe.";
-
-            // cabecalhos para o email sair com o remetente e acentos certos
-            $cabecalhos = "From: contato@seusite.com\r\n" .
-                          "Reply-To: contato@seusite.com\r\n" .
-                          "Content-Type: text/plain; charset=UTF-8\r\n";
-
-            // manda a mensagem pro email da pessoa
-            @mail($email, $assunto, $corpo, $cabecalhos);
-
+            // confirma que o cadastro foi salvo (mail() nao funciona no plano gratis do infinityfree)
             $sucesso = true;
-            $mensagem = 'Obrigado por seguir! Enviamos um e-mail de agradecimento para você.';
+            $mensagem = 'Obrigado por seguir! Seu e-mail foi cadastrado com sucesso.';
         } catch (PDOException $erro) {
             // anota o erro no servidor se der problema no banco
             error_log('Erro ao salvar seguidor: ' . $erro->getMessage());
