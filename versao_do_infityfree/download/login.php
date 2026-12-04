@@ -55,15 +55,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $pdo !== null) {
 <body>
     <!-- fundo de particulas -->
     <canvas id="particulas" aria-hidden="true"></canvas>
-    <header>
-        <h1>Gabe</h1>
-        <nav id="menu">
-            <a href="index.html">Início</a>
-            <a href="projetos.php">Projetos</a>
-            <a href="seguir.html">Seguir</a>
-        </nav>
-        <button id="tema-botao" type="button" aria-label="Alternar tema">🌙</button>
-    </header>
+    <?php include('header.php'); ?>   
     <main>
         <!-- cartao com o formulario de login -->
         <section id="login">
