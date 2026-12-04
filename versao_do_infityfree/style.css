@@ -1,0 +1,857 @@
+/*
+(tenho que revisar isso ja ta dando erro nas bordas) 
+ficou muito feio (talvez mude as cores)
+cores mudadas, fiz uma revisao completa, bordas corrigidas
+roxo ficou mais bonito*/
+
+
+* {
+    box-sizing: border-box;
+}
+
+/* define a fonte, as cores e tira o espaco padrao da pagina */
+:root{
+    --cor-fundo: #0b0b0f;
+    --cor-texto: #f2f2f2;
+    --cor-super: #121019;
+}
+
+body.tema-claro {
+    --cor-fundo: #f6f3fa;
+    --cor-texto: #25212b;
+    --cor-super: #ffffff;
+}
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+}
+
+/*cabeçalho*/
+/* organiza o topo da pagina com o nome e o menu */
+header {
+    background-color: var(--cor-super);
+    padding: 20px;
+    border-bottom: 1px solid #702cff;
+}
+
+/* deixa o nome do site roxo */
+h1 {
+    color: #a970ff;
+}
+
+/* deixa os links do menu claros e sem sublinhado */
+nav a {
+    color: #f2f2f2;
+    text-decoration: none;
+    margin-right: 15px;
+}
+
+/*foto de pf*/
+/* deixa a foto redonda e ajusta o corte dela */
+#inicio img {
+    width: 180px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+/* organiza o cabecalho e o menu lado a lado */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 28px;
+}
+
+/* deixa os links do menu em linha e com um espaco entre eles */
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+nav a {
+    margin-right: 0;
+    transition: color 0.3s ease;
+}
+
+/* muda a cor dos links quando passa o mouse */
+nav a:hover {
+    color: #a970ff;
+}
+
+/* centraliza o conteudo principal da pagina inicial */
+#inicio {
+    min-height: 70vh;
+    padding: 60px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    text-align: center;
+}
+
+/* limita e ajusta o tamanho do texto de apresentacao */
+#inicio h2 {
+    max-width: 800px;
+    font-size: 28px;
+    line-height: 1.5;
+}
+
+/* deixa a foto redonda com borda e brilho roxo */
+#inicio img {
+    width: 180px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid #702cff;
+    box-shadow: 0 0 20px #702cff55
+}
+
+/* ajusta o tamanho do audio nativo, se ele aparecer */
+#inicio audio {
+    width: 100%;
+    max-width: 350px;
+}
+
+/* organiza as habilidades em cartoes */
+#habilidades {
+    padding: 60px 20px;
+    text-align: center;
+}
+
+/* estilo dos cartoes de cada grupo de habilidade */
+#habilidades>div {
+    display: inline-block;
+    vertical-align: top;
+    width: 30%;
+    min-width: 250px;
+    margin: 10px;
+    padding: 25px;
+    background-color: var(--cor-super);
+    border: 1px solid #302044;
+    border-radius: 12px;
+    text-align: left;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+/* destaca os titulos dos grupos de habilidade */
+#habilidades h3 {
+    margin-top: 0;
+    color: #a970ff;
+}
+
+/* diferencia os nomes das tecnologias */
+#habilidades h4 {
+    margin-top: 5px;
+    color: #d6baff
+}
+
+/* ajusta a cor e o espaco dos textos das habilidades */
+#habilidades p {
+    color: #c4c0cc;
+    line-height: 1.5;
+}
+
+/* levanta o cartao quando passa o mouse */
+#habilidades>div:hover {
+    transform: translateY(-5px);
+    border-color: #702cff;
+}
+
+/* limita e organiza as areas de sobre, projetos e contato */
+#sobre-mim,
+#projetos,
+#contato {
+    padding: 60px 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+/* destaca o titulo de cada uma dessas areas */
+#sobre-mim h2,
+#contato h2,
+#projetos h2 {
+    color: #a970ff;
+    font-size: 28px;
+    margin-bottom: 25px;
+    border-bottom: 1px solid #302044;
+    padding-bottom: 12px;
+}
+
+/* cria o fundo e a borda das caixas de conteudo */
+#sobre-mim>div,
+#contato>div,
+#projetos>div {
+    background-color: var(--cor-super);
+    border: 1px solid #302044;
+    border-radius: 12px;
+    padding: 25px;
+    line-height: 1.7;
+}
+
+/* ajusta a aparencia dos textos dessas areas */
+#sobre-mim p,
+#contato p,
+#projetos p {
+    color: #d0ccd8;
+    margin: 10px 0;
+}
+
+
+
+/* deixa os links de contato roxos */
+#contato a {
+    color: #a970ff;
+    text-decoration: none;
+}
+
+/* clareia o link de contato quando passa o mouse */
+#contato a:hover {
+    color: #ffffff;
+}
+
+/* estudar isso aqui mais tarde */
+/* reorganiza as partes da pagina quando a tela fica menor */
+@media (max-width: 768px) {
+
+    header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 12px;
+    }
+
+    #inicio {
+        padding: 40px 15px;
+    }
+
+    #inicio h2 {
+        font-size: 22px;
+    }
+
+    #inicio img {
+        width: 150px;
+        height: 150px;
+    }
+
+    #habilidades>div {
+        display: block;
+        width: 100%;
+        min-width: 0;
+        margin: 15px 0;
+    }
+
+    #sobre-mim,
+    #contato,
+    #projetos {
+        padding: 40px 15px;
+    }
+}
+
+
+/* mais alguma coisa pra estudar (css é meio confuso) */
+/* esconde o conteudo no inicio pra ele aparecer com a classe visivel */
+.aparecer {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: opacity 0.7s ease,
+        transform 0.7s ease;
+}
+
+/* mostra o conteudo e move ele pra posicao normal */
+.aparecer.visivel {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* meio que isso reduz os movimentos, talvez eu mude isso  */
+/* evita animacoes pra quem prefere menos movimento na tela */
+@media (prefers-reduced-motion: reduce) {
+    .aparecer {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
+
+
+/* deixa o titulo mais claro e com brilho roxo */
+#inicio h2 {
+    color: #f2eaff;
+    text-shadow: 0 0 5px #a970ff,
+        0 0 12px #702cff55;
+    transition: text-shadow 0.3s ease;
+}
+
+
+
+/* aumenta o brilho do titulo quando passa o mouse */
+#inicio h2:hover {
+    text-shadow: 0 0 8px #a970ff, 0 0 20px #702cff, 0 0 35px #702cff88;
+}
+
+/* define os pontos da animacao de brilho do titulo */
+@keyframes brilhoNeon {
+
+    0%,
+    100% {
+        text-shadow: 0 0 5px #a970ff, 0 0 12px #702cff55;
+    }
+
+    50% {
+        text-shadow: 0 0 10px #a970ff, 0 0 24px #702cff99;
+    }
+}
+
+/* faz o titulo repetir a animacao de brilho */
+#inicio h2 {
+    animation: brilhoNeon 3s ease-in-out infinite;
+}
+
+/* deixa a rolagem suave e ajusta o espaco no topo */
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 20px;
+}
+
+/* cria espaco nos links e prepara a animacao do menu */
+nav a {
+    display: inline-block;
+    padding: 8px 0;
+    transition: color 0.3s ease,
+        transform 0.3s ease;
+}
+
+/* levanta o link e muda a cor quando passa o mouse */
+nav a:hover {
+    color: #a970ff;
+    transform: translateY(-2px);
+}
+
+/* estilo do rodape da pagina */
+footer {
+    background-color: var(--cor-super);
+    border-top: 1px solid #702cff;
+    padding: 25px 15px;
+    text-align: center;
+    margin-top: 40px;
+}
+
+/* ajusta a cor e o tamanho do texto do rodape */
+footer p {
+    color: #a9a3b5;
+    font-size: 14px;
+    margin: 0;
+}
+
+/* estilo do botao que abre o menu no celular */
+#menu-botao {
+    background: transparent;
+    border: none;
+    color: #f2f2f2;
+    font-size: 24px;
+    cursor: pointer;
+    display: none;
+}
+
+
+/* coisa pra cll, tambem botar nos estudos */
+/* mostra o botao e transforma o menu em lista no celular */
+@media (max-width: 768px) {
+    header {
+        position: relative;
+    }
+
+    #menu-botao {
+        display: block;
+    }
+
+    header {
+        flex-direction: row;
+        justify-content: space-between;
+    }
+
+    header nav {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        align-items: center;
+        padding: 15px 0;
+    }
+
+    header nav.menu-aberto {
+        display: flex;
+    }
+}
+/* js, mas to sem*/
+/* camada fixa que pode receber o efeito de particulas */
+#particulas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -1;
+}
+
+
+/* monta os cartoes de projetos em colunas */
+.lista-projetos {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+/* aparencia de cada cartao de projeto */
+.cartao-projeto {
+    background-color: var(--cor-super);
+    border: 1px solid #302044;
+    border-radius: 12px;
+    padding: 24px;
+    transition: transform 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+/* destaca o nome do projeto */
+.cartao-projeto h3 {
+    color: #a970ff;
+    margin-top: 0;
+}
+
+/* ajusta o texto da descricao do projeto */
+.cartao-projeto p {
+    color: #c4c0cc;
+    line-height: 1.6;
+}
+
+/* mostra as tecnologias usadas no projeto */
+.cartao-projeto span {
+    display: inline-block;
+    color: #d6baff;
+    font-size: 13px;
+    margin-top: 10px;
+}
+
+/* levanta o cartao e adiciona brilho quando passa o mouse */
+.cartao-projeto:hover {
+    transform: translateY(-6px);
+    border-color: #702cff;
+    box-shadow: 0 8px 25px #702cff22;
+}
+
+/* deixa os cartoes um embaixo do outro no celular */
+@media (max-width: 768px) {
+    .lista-projetos {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* estilo dos links que parecem botoes nos cartoes */
+.botao-projeto {
+    display: inline-block;
+    margin-top: 18px;
+    padding: 10px 16px;
+    color: #ffffff;
+    background-color: #702cff;
+    border: 1px solid #a970ff;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: background-color 0.3s ease,
+        transform 0.3s ease;
+}
+
+/* muda a cor e levanta o botao quando passa o mouse */
+.botao-projeto:hover {
+    background-color: #a970ff;
+    transform: translateY(-2px);
+}
+
+.botao-projeto:focus-visible {
+    outline: 2px solid #a970ff;
+    outline-offset: 2px;
+}
+
+#particulas {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+}
+
+header,
+main,
+footer {
+    position: relative;
+    z-index: 1;
+}
+
+nav a[aria-current="page"] {
+    color: #a970ff;
+    text-shadow: 0 0 8px #702cff55;
+}
+/*muito feio, eu tenho que mudar isso (importante)*/
+.player-musica {
+    width: 100%;
+    max-width: 400px;
+    padding: 20px;
+    background: var(--cor-super);
+    border: 1px solid #702cff;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 0 18px #702cff22;
+}
+
+.player-musica h3 {
+    color: #a970ff;
+    margin-top: 0;
+}
+/*isso nao ta funcionando, to sem js e esta muito feio*/
+.player-musica audio {
+    display: block;
+    width: 100%;
+}
+
+#status-musica {
+    color: #312a2a;
+    font-size: 14px;
+    margin-bottom: 0;
+}
+
+.cartao-login{
+    width: 100%;
+    max-width: 400px;
+}
+.cartao-login label{
+    display: block;
+    margin-bottom: 8px;
+    color: #d6baff;
+}
+
+.cartao-login input{
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #302044;
+    border-radius: 8px;
+    background-color: var(--cor-super);
+    color: #f2f2f2;
+}
+
+.cartao-login input:focus{
+    outline: 2px solid #a970ff;
+    outline-offset: 2px;
+}
+
+#banner {
+    max-width: 100%;
+    min-height: 220px;
+    padding: 35px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    text-align: center;
+}
+
+#banner h2 {
+    margin: 0 0 10px;
+}
+
+#banner p {
+    margin: 0;
+}
+
+.controle-de-banner {
+    display: flex;
+    gap: 10px;
+}
+
+.controle-de-banner button {
+    padding: 8px 12px;
+    color: #f2f2f2;
+    background-color: #302044;
+    border: 1px solid #a970ff;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.controle-de-banner button:hover {
+    background-color: #702cff;
+}
+
+body.tema-claro .controle-de-banner button {
+    color: #302044;
+    background-color: #eee6f8;
+    border-color: #8b5cc7;
+}
+
+body.tema-claro .controle-de-banner button:hover {
+    background-color: #d8c8ed;
+}
+
+/* Botao para alternar o tema, mantendo o destaque roxo do site. */
+#tema-botao {
+    padding: 9px 13px;
+    color: #f2f2f2;
+    background-color: #302044;
+    border: 1px solid #a970ff;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+#tema-botao:hover {
+    background-color: #702cff;
+}
+
+#tema-botao:focus-visible,
+#menu-botao:focus-visible {
+    outline: 2px solid #a970ff;
+    outline-offset: 3px;
+}
+
+/* Melhora o contraste dos textos e controles no tema claro. */
+body.tema-claro header,
+body.tema-claro footer {
+    border-color: #d8c8ed;
+}
+
+body.tema-claro nav a {
+    color: #383044;
+}
+
+body.tema-claro nav a:hover,
+body.tema-claro nav a[aria-current="page"] {
+    color: #5b21b6;
+}
+
+body.tema-claro h1,
+body.tema-claro #habilidades h3,
+body.tema-claro #sobre-mim h2,
+body.tema-claro #contato h2,
+body.tema-claro #projetos h2,
+body.tema-claro .cartao-projeto h3,
+body.tema-claro .player-musica h3,
+body.tema-claro #contato a {
+    color: #5b21b6;
+}
+
+body.tema-claro #inicio h2 {
+    color: #302044;
+    text-shadow: none;
+    animation: none;
+}
+
+body.tema-claro #inicio h2:hover {
+    text-shadow: none;
+}
+
+body.tema-claro main p,
+body.tema-claro .cartao-projeto span,
+body.tema-claro footer p {
+    color: #494252;
+}
+
+body.tema-claro #habilidades h4,
+body.tema-claro .cartao-login label {
+    color: #5b21b6;
+}
+
+body.tema-claro #habilidades > div,
+body.tema-claro #sobre-mim > div,
+body.tema-claro #contato > div,
+body.tema-claro .cartao-projeto,
+body.tema-claro .player-musica {
+    border-color: #d8c8ed;
+}
+
+body.tema-claro #menu-botao {
+    color: #383044;
+}
+
+body.tema-claro #tema-botao {
+    color: #302044;
+    background-color: #eee6f8;
+    border-color: #8b5cc7;
+}
+
+body.tema-claro #tema-botao:hover {
+    background-color: #d8c8ed;
+}
+
+body.tema-claro .cartao-login input {
+    color: #25212b;
+    border-color: #b89bd8;
+}
+
+body.tema-claro .botao-projeto:hover {
+    background-color: #5b21b6;
+}
+
+/* deixa a roleta mais organizada e combina ela com o resto do site */
+#roleta-frases {
+    width: calc(100% - 32px);
+    max-width: 760px;
+    margin: 30px auto;
+    padding: 28px 24px;
+    text-align: center;
+    background-color: var(--cor-super);
+    border: 1px solid #302044;
+    border-radius: 12px;
+}
+
+#roleta-frases h2 {
+    color: #a970ff;
+}
+
+#frase-atual {
+    min-height: 48px;
+    margin: 20px 0;
+    line-height: 1.6;
+}
+
+body.tema-claro #roleta-frases {
+    border-color: #d8c8ed;
+}
+
+body.tema-claro #roleta-frases h2 {
+    color: #5b21b6;
+}
+
+/* deixa a pesquisa mais facil de achar e de usar */
+#projetos label[for="pesquisa-proj"] {
+    display: block;
+    margin-bottom: 8px;
+    color: #d6baff;
+}
+
+#pesquisa-proj {
+    width: 100%;
+    max-width: 520px;
+    padding: 12px 14px;
+    color: var(--cor-texto);
+    background-color: var(--cor-super);
+    border: 1px solid #702cff;
+    border-radius: 8px;
+}
+
+#pesquisa-proj:focus,
+#text-tarefa:focus {
+    outline: 2px solid #a970ff;
+    outline-offset: 2px;
+}
+
+#resultado-pesquisa {
+    min-height: 24px;
+    margin: 10px 0 18px;
+}
+
+/* organiza a lista de tarefas num cartao igual ao resto do site */
+#lista {
+    width: calc(100% - 32px);
+    max-width: 760px;
+    margin: 30px auto;
+    padding: 28px 24px;
+    background-color: var(--cor-super);
+    border: 1px solid #302044;
+    border-radius: 12px;
+}
+
+#lista h2 {
+    margin-top: 0;
+    color: #a970ff;
+}
+
+#form-tarefa label {
+    display: block;
+    margin-bottom: 8px;
+    color: #d6baff;
+}
+
+#form-tarefa input[type="text"] {
+    width: 100%;
+    max-width: 520px;
+    padding: 12px 14px;
+    color: var(--cor-texto);
+    background-color: var(--cor-fundo);
+    border: 1px solid #702cff;
+    border-radius: 8px;
+}
+
+#form-tarefa .botao-projeto {
+    margin-top: 12px;
+}
+
+#lista-tarefas {
+    display: grid;
+    gap: 10px;
+    padding: 0;
+    list-style: none;
+}
+
+#lista-tarefas li {
+    padding: 12px 14px;
+    background-color: var(--cor-fundo);
+    border: 1px solid #302044;
+    border-radius: 8px;
+    overflow-wrap: anywhere;
+}
+
+#lista-tarefas label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+}
+
+#lista-tarefas input[type="checkbox"] {
+    flex: 0 0 auto;
+    accent-color: #702cff;
+}
+
+#resultado-tarefas {
+    min-height: 24px;
+    margin-bottom: 0;
+    color: #d6baff;
+}
+
+/* ajusta as cores dessas partes quando o tema claro esta ligado */
+body.tema-claro #projetos label[for="pesquisa-proj"],
+body.tema-claro #form-tarefa label {
+    color: #5b21b6;
+}
+
+body.tema-claro #lista {
+    border-color: #d8c8ed;
+}
+
+body.tema-claro #lista h2 {
+    color: #5b21b6;
+}
+
+body.tema-claro #pesquisa-proj,
+body.tema-claro #form-tarefa input[type="text"],
+body.tema-claro #lista-tarefas li {
+    border-color: #d8c8ed;
+}
+
+body.tema-claro #resultado-pesquisa,
+body.tema-claro #resultado-tarefas {
+    color: #494252;
+}

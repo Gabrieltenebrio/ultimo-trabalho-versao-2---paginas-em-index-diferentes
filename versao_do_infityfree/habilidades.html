@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b0b0f">
+    
+    <title>Gabe | Habilidades</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- camada que pode ser usada como fundo pras particulas -->
+     <!-- nome do site e links pra navegar entre as paginas -->
+     <!-- link publico do repositorio no github para o professor: https://github.com/Gabrieltenebrio/ultimo-trabalho-versao-2---paginas-em-index-diferentes -->
+    <canvas id="particulas" aria-hidden="true"></canvas>
+
+    
+    <header>
+        <h1>Gabe</h1>
+        <button id="menu-botao" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">☰</button>
+        <nav id="menu">
+            <a href="index.html">Início</a>
+            <a href="seguir.html">Seguir</a>
+            <a href="sobre.html">Sobre Mim</a>
+            <a href="contato.html">Contato</a>
+            <a href="habilidades.html" aria-current="page">Habilidades</a>
+            <a href="projetos.php">Projetos</a>
+            <a href="ascii.html">ASCII</a>
+            <a href="login.php">Login</a>
+        </nav>
+        <button id="tema-botao" type="button" aria-label="Alternar tema">
+            🌙
+        </button>
+    </header>
+
+    <main>
+        <!-- separa a cessao de habilidades por categorias -->
+        <section id="habilidades">
+            <h2>Habilidades</h2>
+            <div>
+                <!-- cartoes de web -->
+                <article>
+                    <h3>Desenvolvimento Web</h3>
+                    <ul>
+                        <li>HTML5 estruturado e semântico</li>
+                        <li>CSS3 responsivo</li>
+                        <li>JavaScript</li>
+                    </ul>
+                </article>
+
+                <!-- cartoes de hardware e iot -->
+                <article>
+                    <h3>Hardware e IoT</h3>
+                    <ul>
+                        <li>Arduino e ESP32</li>
+                        <li>C e C++ para embarcados</li>
+                        <li>Integração de sensores</li>
+                    </ul>
+                </article>
+
+                <!-- cartoes de cyber -->
+                <article>
+                    <h3>Segurança Cibernética</h3>
+                    <ul>
+                        <li>Conceitos básicos de redes</li>
+                        <li>Fundamentos de Red Team</li>
+                        <li>Segurança defensiva</li>
+                    </ul>
+                </article>
+
+                <!-- cartoes de outras ferramentas -->
+                <article>
+                    <h3>Outras Ferramentas</h3>
+                    <ul>
+                        <li>Git e GitHub para versionamento</li>
+                        <li>Noções básicas de Linux</li>
+                        <li>Figma para wireframes</li>
+                    </ul>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <!-- rodape da pagina -->
+    <!-- carrega a biblioteca de animacao e o javascript do site -->
+    <footer>
+        <p>&copy; 2026 Gabe. Todos os direitos reservados.</p>
+    </footer>
+
+    
+    <script src="https://cdn.jsdelivr.net/npm/animejs@4/dist/bundles/anime.umd.min.js"></script>
+    <script src="javascriptch.js"></script>
+</body>
+
+</html>

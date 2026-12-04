@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- link publico do repositorio no github para o professor: https://github.com/Gabrieltenebrio/ultimo-trabalho-versao-2---paginas-em-index-diferentes -->
+    <title>seguir</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<!-- formulario para se inscrever e receber email automatico -->
+
+<body>
+    <!-- camada que pode ser usada como fundo pras particulas -->
+    <canvas id="particulas" aria-hidden="true"></canvas>
+
+    <!-- nome do site e links pras outras paginas -->
+    <header>
+        <h1>Gabe</h1>
+        <!-- links para visitar as outras paginas -->
+        <nav id="menu">
+            <a href="index.html">Início</a>
+            <a href="seguir.html" aria-current="page">Seguir</a>
+            <a href="sobre.html">Sobre Mim</a>
+            <a href="contato.html">Contato</a>
+            <a href="habilidades.html">Habilidades</a>
+            <a href="projetos.php">Projetos</a>
+            <a href="ascii.html">ASCII</a>
+            <a href="login.php">Login</a>
+        </nav>
+        <button id="tema-botao" type="button" aria-label="Alternar tema">🌙</button>
+    </header>
+
+    <main>
+        <!-- formulario simples para a pessoa se cadastrar e seguir -->
+        <section id="login">
+            <div class="cartao-login">
+                <!-- envia o email da pessoa para ser salvo pelo php -->
+                <form action="salvar_seguidor.php" method="POST">
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" name="email" required placeholder="seu@email.com">
+
+                    <!-- caixinha para confirmar que concorda com os termos -->
+                    <label>
+                        <input type="checkbox" required>
+                        concordo com os <a href="termos.html">termos de uso</a> 
+                        e a <a href="privacidade.html">política de privacidade</a>
+                    </label>
+
+                    <button type="submit" class="botao-projeto">Seguir</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- fim da pagina -->
+    <!-- carrega o javascript usado pelo tema e pelo menu -->
+    <script src="javascriptch.js"></script>
+</body>
+
+</html>
