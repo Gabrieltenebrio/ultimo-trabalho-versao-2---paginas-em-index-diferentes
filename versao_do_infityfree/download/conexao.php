@@ -11,10 +11,10 @@ if ($ehLocal) {
     $senha = getenv('DB_PASS') ?: '';
 } else {
     // configuracoes para conectar no banco do infinityfree
-    $servidor = getenv('DB_HOST') ?: 'sql209.infinityfree.com';
-    $banco = getenv('DB_NAME') ?: 'if0_43527681_adm';
-    $usuario = getenv('DB_USER') ?: 'if0_43527681';
-    $senha = getenv('DB_PASS') ?: '8PTmil0sYWH';
+    $servidor = getenv('DB_HOST') ?: 'boboca';
+    $banco = getenv('DB_NAME') ?: 'no';
+    $usuario = getenv('DB_USER') ?: 'nope';
+    $senha = getenv('DB_PASS') ?: 'nao';
 }
 
 // cria a conexao com o mysql usando pdo e ativa avisos de erro
